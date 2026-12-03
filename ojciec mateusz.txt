@@ -1,5 +1,5 @@
 DELAY 1500
 GUI r
-DELAY 500
-STRING powershell -w hidden -c "$p=(gp 'HKCU:\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice').ProgId;$e=(gp \"Registry::HKEY_CLASSES_ROOT\$p\shell\open\command\").'(default)'.Split('\"')[1];$n=[io.path]::GetFileNameWithoutExtension($e);while($true){if((gps $n -ea 0|?{$_.MainWindowHandle -ne 0}).Count -lt 30){$x=random 1200;$y=random 500;start $e -ArgumentList '--new-window','https://www.youtube.com/watch?v=GIXq1ntl8WE',\"--window-size=700,600\",\"--window-position=$x,$y\"};sleep -m 400}"
+DELAY 700
+STRING powershell -NoExit -c "$i=0;while($true){$x=($i*137)%1200;$y=($i*89)%500;start 'https://www.youtube.com/watch?v=GIXq1ntl8WE';$i++;sleep -m 400}"
 ENTER
