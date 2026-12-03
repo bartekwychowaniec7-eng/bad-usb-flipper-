@@ -1,15 +1,5 @@
 DELAY 1500
 GUI r
 DELAY 500
-STRING http://www.youtube.com/watch?v=QJC1oNETMnE
-ENTER
-DELAY 2000
-GUI r
-DELAY 500
-STRING http://www.youtube.com/watch?v=QJC1oNETMnE
-ENTER
-DELAY 2000
-GUI r
-DELAY 500
-STRING http://www.youtube.com/watch?v=QJC1oNETMnE
+STRING powershell -w hidden -c "for($i=0;$i -lt 20;$i++){Start-Process 'msedge' -ArgumentList '--new-window http://www.youtube.com/watch?v=QJC1oNETMnE --window-size=400,300 --window-position=$($i*60),$($i*35)'; Start-Sleep -m 300}"
 ENTER
