@@ -1,0 +1,15 @@
+DELAY 1500
+GUI r
+DELAY 500
+STRING http://www.youtube.com/watch?v=QJC1oNETMnE
+ENTER
+DELAY 2000
+GUI r
+DELAY 500
+STRING http://www.youtube.com/watch?v=QJC1oNETMnE
+ENTER
+DELAY 2000
+GUI r
+DELAY 500
+STRING http://www.youtube.com/watch?v=QJC1oNETMnE
+ENTER
